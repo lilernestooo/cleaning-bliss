@@ -27,13 +27,19 @@ class User extends Authenticatable
 
     protected $casts = [
         'email_verified_at' => 'datetime',
-        'password' => 'hashed',
-        'loyalty_points' => 'integer',
+        'password'          => 'hashed',
+        'loyalty_points'    => 'integer',
     ];
 
     // User has many Orders
     public function orders()
     {
         return $this->hasMany(Order::class);
+    }
+
+    // User has many Messages
+    public function messages()
+    {
+        return $this->hasMany(Message::class);
     }
 }

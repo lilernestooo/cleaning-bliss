@@ -13,7 +13,7 @@ const OrderTrash = () => {
 
     const fetchTrashed = async () => {
         try {
-            const res = await api.get('/admin/orders/trashed');
+            const res = await api.get('/admin/trashed-orders');
             setTrashedOrders(res.data);
         } catch (err) {
             setError('Failed to load trashed orders.');
